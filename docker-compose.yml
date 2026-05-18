@@ -1,0 +1,42 @@
+services:
+  worker:
+    build: .
+    env_file: .env
+    volumes:
+      - ./models:/runpod-volume/omnisvg-models:ro
+    environment:
+      # Storage Configuration
+      - INPUT_STORAGE_MODE=${INPUT_STORAGE_MODE:-s3}
+      - INPUT_VOLUME_PATH=${INPUT_VOLUME_PATH:-/runpod-volume/inputs/}
+      - OUTPUT_STORAGE_MODE=${OUTPUT_STORAGE_MODE:-cloudflare}
+      - OUTPUT_VOLUME_PATH=${OUTPUT_VOLUME_PATH:-/runpod-volume/outputs/}
+      - DELETE_INPUT_AFTER_GENERATE=${DELETE_INPUT_AFTER_GENERATE:-false}
+      # S3 (input images)
+      - S3_BUCKET=${S3_BUCKET}
+      - S3_REGION=${S3_REGION:-us-east-1}
+      - S3_ENDPOINT_URL=${S3_ENDPOINT_URL}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # Cloudflare Images (output)
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      # Database
+      - ENABLE_DATABASE=${ENABLE_DATABASE:-false}
+      - DATABASE_URL=${DATABASE_URL}
+      # Webhook
+      - WEBHOOK_CALLBACK_URL=${WEBHOOK_CALLBACK_URL}
+      - WEBHOOK_TIMEOUT_SECONDS=${WEBHOOK_TIMEOUT_SECONDS:-10}
+      - WEBHOOK_AUTH_TOKEN=${WEBHOOK_AUTH_TOKEN}
+      # OmniSVG models
+      - OMNISVG_MODEL_SIZE=${OMNISVG_MODEL_SIZE:-4B}
+      - OMNISVG_HOME=${OMNISVG_HOME:-/runpod-volume/omnisvg-models}
+      - OMNISVG_MODEL_PATH=${OMNISVG_MODEL_PATH}
+      - QWEN_MODEL_PATH=${QWEN_MODEL_PATH}
+      - OMNISVG_REPO_PATH=${OMNISVG_REPO_PATH:-/app/OmniSVG}
+      # Generation defaults (optional overrides)
+      - OMNISVG_NUM_CANDIDATES=${OMNISVG_NUM_CANDIDATES:-1}
+      - OMNISVG_MAX_LENGTH=${OMNISVG_MAX_LENGTH:-1024}
+      - OMNISVG_TEMPERATURE=${OMNISVG_TEMPERATURE:-0.3}
+      - OMNISVG_TOP_P=${OMNISVG_TOP_P:-0.90}
+      - OMNISVG_TOP_K=${OMNISVG_TOP_K:-50}
+      - OMNISVG_REP_PENALTY=${OMNISVG_REP_PENALTY:-1.05}

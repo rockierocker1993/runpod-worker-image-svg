@@ -1,0 +1,26 @@
+# RunPod serverless
+runpod
+
+# OmniSVG / Qwen2.5-VL stack
+transformers==4.51.3
+qwen-vl-utils==0.0.11
+huggingface-hub
+accelerate
+einops==0.4.1
+PyYAML==6.0.2
+
+# Image processing
+Pillow
+numpy<2.0.0
+CairoSVG==2.7.1
+shapely==2.0.7
+
+# Storage
+boto3
+
+# HTTP
+requests
+
+# Database
+sqlalchemy
+psycopg2-binary

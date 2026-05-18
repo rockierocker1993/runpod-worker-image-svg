@@ -60,7 +60,7 @@ class ImageToSVG:
     SUPPORTED_MODEL_SIZES = ("3B", "4B", "8B")
 
     DEFAULT_MODEL_SIZE = os.environ.get("OMNISVG_MODEL_SIZE", "4B")
-    OMNISVG_REPO_PATH = os.environ.get("OMNISVG_REPO_PATH", "/opt/OmniSVG")
+    OMNISVG_REPO_PATH = os.environ.get("OMNISVG_REPO_PATH", "/app/OmniSVG")
     OMNISVG_HOME = os.environ.get("OMNISVG_HOME", "/runpod-volume/omnisvg-models")
 
     # Optional explicit paths/repo ids (else resolved from OmniSVG config.yaml)
